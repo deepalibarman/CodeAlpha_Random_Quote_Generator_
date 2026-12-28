@@ -1,106 +1,131 @@
-
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Daily Quote Generator</title>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flashcard Quiz App</title>
 <style>
+* { box-sizing: border-box; }
 body {
-    background: #f3e5f5;
-    font-family: Arial;
-    text-align: center;
-    padding: 30px 15px;
+  font-family: Arial, sans-serif;
+  background: #f0edff;
+  text-align: center;
+  padding: 20px;
 }
-
-.box {
-    background: white;
-    padding: 25px;
-    margin-top: 70px;
-    border-radius: 20px;
+.container {
+  max-width: 450px;
+  margin: 30px auto;
+  background: white;
+  padding: 25px;
+  border-radius: 18px;
+  box-shadow: 0 4px 15px #ccc;
 }
-
-h1 {
-    color: purple;
+h1 { color: #6246ea; }
+.card {
+  background: #eeeaff;
+  padding: 35px 15px;
+  border-radius: 15px;
+  margin: 20px 0;
+  min-height: 150px;
 }
-
-#quote {
-    font-size: 22px;
-    color: #444;
-}
-
-#author {
-    color: #888;
-    font-style: italic;
-}
-
 button {
-    background: purple;
-    color: white;
-    padding: 12px 18px;
-    border: none;
-    border-radius: 10px;
-    margin: 8px;
+  border: none;
+  padding: 12px 18px;
+  margin: 6px;
+  border-radius: 9px;
+  background: #6246ea;
+  color: white;
+  font-size: 15px;
 }
+input {
+  width: 90%;
+  padding: 12px;
+  margin: 7px;
+  border: 1px solid #bbb;
+  border-radius: 8px;
+}
+#answer { color: #333; font-weight: bold; }
 </style>
 </head>
-
 <body>
+<div class="container">
+<h1>Flashcard Quiz App</h1>
+<p>Learn with Flashcards!</p>
 
-<div class="box">
+<div class="card">
+<h3 id="question">What is HTML?</h3>
+<p id="answer" style="display:none">HTML stands for HyperText Markup Language.</p>
+</div>
 
-<h1>Daily Quotes</h1>
+<button onclick="showAnswer()">Show Answer</button>
+<br>
+<button onclick="previousCard()">Previous</button>
+<button onclick="nextCard()">Next</button>
 
-<p id="quote">Believe in yourself!</p>
-
-<p id="author">- Unknown</p>
-
-<button onclick="newQuote()">
-New Quote
-</button>
-
-<button onclick="copyQuote()">
-Copy Quote
-</button>
-
+<hr>
+<h3>Add New Flashcard</h3>
+<input id="newQuestion" placeholder="Enter question">
+<input id="newAnswer" placeholder="Enter answer">
+<br>
+<button onclick="addCard()">Add Card</button>
+<button onclick="deleteCard()">Delete Card</button>
 </div>
 
 <script>
-
-const quotes = [
-["Believe in yourself!", "Unknown"],
-["Never give up!", "Unknown"],
-["Dream big and work hard.", "Unknown"],
-["Every day is a new beginning.", "Unknown"],
-["Success comes with hard work.", "Unknown"],
-["Keep learning and growing.", "Unknown"]
+let cards = [
+{q:"What is HTML?", a:"HTML stands for HyperText Markup Language."},
+{q:"What is CSS?", a:"CSS is used to style web pages."},
+{q:"What is JavaScript?", a:"JavaScript makes web pages interactive."}
 ];
 
-function newQuote() {
+let index = 0;
 
-let random = Math.floor(
-Math.random() * quotes.length
-);
-
-document.getElementById("quote").innerText =
-quotes[random][0];
-
-document.getElementById("author").innerText =
-"- " + quotes[random][1];
-
+function displayCard() {
+ document.getElementById("question").innerText = cards[index].q;
+ document.getElementById("answer").innerText = cards[index].a;
+ document.getElementById("answer").style.display = "none";
 }
 
-function copyQuote() {
-
-let quote = document.getElementById("quote").innerText;
-
-navigator.clipboard.writeText(quote)
-.then(() => alert("Quote Copied!"))
-.catch(() => alert("Copy not supported"));
-
+function showAnswer() {
+ document.getElementById("answer").style.display = "block";
 }
 
+function nextCard() {
+ index = (index + 1) % cards.length;
+ displayCard();
+}
+
+function previousCard() {
+ index = (index - 1 + cards.length) % cards.length;
+ displayCard();
+}
+
+function addCard() {
+ let q = document.getElementById("newQuestion").value.trim();
+ let a = document.getElementById("newAnswer").value.trim();
+ if (!q || !a) {
+   alert("Please enter question and answer!");
+   return;
+ }
+ cards.push({q:q, a:a});
+ document.getElementById("newQuestion").value = "";
+ document.getElementById("newAnswer").value = "";
+ alert("Flashcard added successfully!");
+ index = cards.length - 1;
+ displayCard();
+}
+
+function deleteCard() {
+ if (cards.length <= 1) {
+   alert("At least one card is required!");
+   return;
+ }
+ cards.splice(index, 1);
+ index = 0;
+ displayCard();
+}
+
+displayCard();
 </script>
-
 </body>
 </html>
-
