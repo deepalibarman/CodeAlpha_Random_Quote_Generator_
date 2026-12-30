@@ -1,131 +1,117 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Flashcard Quiz App</title>
+
+<title>Random Quote Generator</title>
+
 <style>
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  background: #f0edff;
-  text-align: center;
-  padding: 20px;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
 }
+
 .container {
-  max-width: 450px;
-  margin: 30px auto;
-  background: white;
-  padding: 25px;
-  border-radius: 18px;
-  box-shadow: 0 4px 15px #ccc;
+    background: white;
+    padding: 30px;
+    border-radius: 15px;
+    text-align: center;
+    width: 90%;
+    max-width: 450px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
 }
-h1 { color: #6246ea; }
-.card {
-  background: #eeeaff;
-  padding: 35px 15px;
-  border-radius: 15px;
-  margin: 20px 0;
-  min-height: 150px;
+
+h1 {
+    color: #333;
 }
+
+#quote {
+    font-size: 22px;
+    color: #444;
+    margin: 25px 0;
+}
+
+#author {
+    color: #764ba2;
+    font-weight: bold;
+    margin-bottom: 25px;
+}
+
 button {
-  border: none;
-  padding: 12px 18px;
-  margin: 6px;
-  border-radius: 9px;
-  background: #6246ea;
-  color: white;
-  font-size: 15px;
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    margin: 5px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 15px;
 }
-input {
-  width: 90%;
-  padding: 12px;
-  margin: 7px;
-  border: 1px solid #bbb;
-  border-radius: 8px;
+
+button:hover {
+    background: #764ba2;
 }
-#answer { color: #333; font-weight: bold; }
 </style>
 </head>
+
 <body>
+
 <div class="container">
-<h1>Flashcard Quiz App</h1>
-<p>Learn with Flashcards!</p>
 
-<div class="card">
-<h3 id="question">What is HTML?</h3>
-<p id="answer" style="display:none">HTML stands for HyperText Markup Language.</p>
-</div>
+<h1>Random Quote Generator</h1>
 
-<button onclick="showAnswer()">Show Answer</button>
-<br>
-<button onclick="previousCard()">Previous</button>
-<button onclick="nextCard()">Next</button>
+<p id="quote">Believe in yourself!</p>
 
-<hr>
-<h3>Add New Flashcard</h3>
-<input id="newQuestion" placeholder="Enter question">
-<input id="newAnswer" placeholder="Enter answer">
-<br>
-<button onclick="addCard()">Add Card</button>
-<button onclick="deleteCard()">Delete Card</button>
+<p id="author">- Unknown</p>
+
+<button onclick="newQuote()">New Quote</button>
+
+<button onclick="copyQuote()">Copy Quote</button>
+
 </div>
 
 <script>
-let cards = [
-{q:"What is HTML?", a:"HTML stands for HyperText Markup Language."},
-{q:"What is CSS?", a:"CSS is used to style web pages."},
-{q:"What is JavaScript?", a:"JavaScript makes web pages interactive."}
+
+const quotes = [
+["Believe in yourself!", "Unknown"],
+["Never give up!", "Unknown"],
+["Dream big and work hard.", "Unknown"],
+["Every day is a new beginning.", "Unknown"],
+["Success comes with hard work.", "Unknown"],
+["Keep learning and growing.", "Unknown"],
+["Your future is created by what you do today.", "Unknown"],
+["Stay positive and work hard.", "Unknown"]
 ];
 
-let index = 0;
+function newQuote() {
+    const random = Math.floor(Math.random() * quotes.length);
 
-function displayCard() {
- document.getElementById("question").innerText = cards[index].q;
- document.getElementById("answer").innerText = cards[index].a;
- document.getElementById("answer").style.display = "none";
+    document.getElementById("quote").innerText = quotes[random][0];
+
+    document.getElementById("author").innerText = "- " + quotes[random][1];
 }
 
-function showAnswer() {
- document.getElementById("answer").style.display = "block";
+function copyQuote() {
+    const quote = document.getElementById("quote").innerText;
+    const author = document.getElementById("author").innerText;
+
+    navigator.clipboard.writeText(quote + " " + author)
+    .then(() => alert("Quote copied successfully!"))
+    .catch(() => alert("Unable to copy quote."));
 }
 
-function nextCard() {
- index = (index + 1) % cards.length;
- displayCard();
-}
-
-function previousCard() {
- index = (index - 1 + cards.length) % cards.length;
- displayCard();
-}
-
-function addCard() {
- let q = document.getElementById("newQuestion").value.trim();
- let a = document.getElementById("newAnswer").value.trim();
- if (!q || !a) {
-   alert("Please enter question and answer!");
-   return;
- }
- cards.push({q:q, a:a});
- document.getElementById("newQuestion").value = "";
- document.getElementById("newAnswer").value = "";
- alert("Flashcard added successfully!");
- index = cards.length - 1;
- displayCard();
-}
-
-function deleteCard() {
- if (cards.length <= 1) {
-   alert("At least one card is required!");
-   return;
- }
- cards.splice(index, 1);
- index = 0;
- displayCard();
-}
-
-displayCard();
 </script>
+
 </body>
 </html>
